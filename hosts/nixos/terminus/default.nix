@@ -50,6 +50,12 @@
     inputs.copyparty.nixosModules.default
   ];
 
+  # Codex Remote exits its worktree setup login shell with nounset enabled.
+  # Initialize the optional guards before NixOS's logout script reads them.
+  environment.etc.bash_logout.text = lib.mkBefore ''
+    : "''${__ETC_BASHLOGOUT_SOURCED=}" "''${NOSYSBASHLOGOUT=}"
+  '';
+
   # specialisations (note the spelling!)
   specialisation = {
     graphical.configuration = {
