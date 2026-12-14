@@ -5,4 +5,5 @@
 }:
 {
   brscan-skey = pkgs.callPackage ./brscan-skey { };
+  codex-bin = pkgs.callPackage ./codex-bin { };
 }
