@@ -1,0 +1,13 @@
+{
+  "version": "0.177.4",
+  "assets": {
+    "aarch64-linux": {
+      "name": "codex-package-aarch64-unknown-linux-musl.tar.gz",
+      "sha256": "708fa553af00bb0ced3695b4d461517a27274aa95bb0d4431061e71f962c0f94"
+    },
+    "x86_64-linux": {
+      "name": "codex-package-x86_64-unknown-linux-musl.tar.gz",
+      "sha256": "5723c51c71532ed4b14f842a1378b1662ec893164613f639aa61a6bdb13248e9"
+    }
+  }
+}
