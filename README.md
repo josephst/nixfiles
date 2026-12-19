@@ -90,6 +90,7 @@ sudo grdctl --system rdp set-tls-key "$rdp_dir/tls.key"
 sudo grdctl --system rdp set-tls-cert "$rdp_dir/tls.crt"
 sudo grdctl --system rdp set-credentials
 sudo grdctl --system rdp enable
+sudo systemctl restart gnome-remote-desktop.service
 sudo grdctl --system status
 ```
 
