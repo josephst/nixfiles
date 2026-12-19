@@ -21,7 +21,6 @@
       overlays = [
         outputs.overlays.default
         inputs.agenix.overlays.default
-        inputs.zig.overlays.default
         inputs.copyparty.overlays.default
       ];
       config = {

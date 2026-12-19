@@ -36,12 +36,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # zig nightly overlay
-    zig = {
-      url = "github:mitchellh/zig-overlay";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # disko
     disko = {
       url = "github:nix-community/disko";
@@ -58,7 +52,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    copyparty.url = "github:9001/copyparty";
+    copyparty = {
+      url = "github:9001/copyparty";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
@@ -71,12 +68,10 @@
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
 
-    isd = {
-      url = "github:isd-project/isd";
+    nixos-hardware = {
+      url = "github:nixos/nixos-hardware";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    nixos-hardware.url = "github:nixos/nixos-hardware";
 
     # recyclarr-templates.url = "github:recyclarr/config-templates";
     # recyclarr-templates.flake = false;

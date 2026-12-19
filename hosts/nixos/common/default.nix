@@ -82,7 +82,7 @@ in
     environment = {
       systemPackages = [
         # nixos-specific packages
-        inputs.isd.packages.${pkgs.stdenv.hostPlatform.system}.default # interactive systemd
+        pkgs.isd # interactive systemd
         pkgs.bubblewrap # needed for codex-cli sandboxing
         pkgs.codex-bin
         pkgs.dnsutils
