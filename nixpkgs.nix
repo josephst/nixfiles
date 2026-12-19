@@ -6,6 +6,6 @@ let
   lock = nixpkgsNode.locked;
 in
 import (fetchTarball {
-  url = "https://github.com/${lock.owner}/${lock.repo}/archive/${lock.rev}.tar.gz";
+  inherit (lock) url;
   sha256 = lock.narHash;
 })
