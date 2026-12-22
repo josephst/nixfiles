@@ -59,12 +59,12 @@
   # specialisations (note the spelling!)
   specialisation = {
     graphical.configuration = {
-      imports = [
-        ../common/mixins/gnome.nix
-        ../common/mixins/xrdp.nix
-      ];
+      imports = [ ../common/mixins/gnome.nix ];
 
       environment.sessionVariables.SSH_AUTH_SOCK = "$HOME/.1password/agent.sock";
+
+      services.gnome.gnome-remote-desktop.enable = true;
+      systemd.services.gnome-remote-desktop.wantedBy = [ "graphical.target" ];
 
       home-manager.users.${config.hostSpec.username} = {
         dconf.settings = {

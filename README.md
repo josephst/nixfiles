@@ -70,6 +70,46 @@ nix run nixpkgs#nh -- os switch .#terminus \
   --use-substitutes
 ```
 
+### Enable remote login on terminus
+
+Boot the `graphical` specialisation. GNOME Remote Login creates a Wayland desktop
+even with no monitor attached. The server services also start at boot.
+
+For first-time setup, SSH to `terminus` and provision a TLS certificate for the
+RDP listener. The following commands use a self-signed certificate. Use the
+hostname you will enter in the RDP client. Start Bash with OpenSSL available
+from your Fish login shell.
+
+```fish
+nix shell nixpkgs#openssl --command bash
+```
+
+Run these commands at the Bash prompt.
+
+```bash
+rdp_dir=/var/lib/gnome-remote-desktop
+sudo -u gnome-remote-desktop "$(command -v openssl)" req \
+  -x509 -newkey rsa:3072 -noenc -days 365 \
+  -subj /CN=terminus -addext subjectAltName=DNS:terminus \
+  -keyout "$rdp_dir/tls.key" -out "$rdp_dir/tls.crt"
+sudo grdctl --system rdp set-tls-key "$rdp_dir/tls.key"
+sudo grdctl --system rdp set-tls-cert "$rdp_dir/tls.crt"
+sudo grdctl --system rdp set-credentials
+sudo grdctl --system rdp enable
+sudo systemctl restart gnome-remote-desktop.service
+sudo grdctl --system status
+```
+
+Connect to `terminus:3389` over Tailscale. Use the RDP credentials at the first
+prompt and your Linux account at the GNOME login screen. Verify the certificate
+fingerprint over SSH before accepting it in the client. If you use a different
+hostname for Tailscale, use it in both certificate fields above.
+
+To check AMD hardware encoding during a session, run
+`sudo journalctl -b --grep='HWAccel\.VAAPI'` and look for
+`Successfully initialized VAAPI`. Verify video encoder activity on the host
+while the desktop is updating.
+
 ### Check and format
 
 ```bash
