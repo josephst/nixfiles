@@ -77,10 +77,16 @@ even with no monitor attached. The server services also start at boot.
 
 For first-time setup, SSH to `terminus` and provision a TLS certificate for the
 RDP listener. The following commands use a self-signed certificate. Use the
-hostname you will enter in the RDP client.
+hostname you will enter in the RDP client. Start Bash with OpenSSL available
+from your Fish login shell.
+
+```fish
+nix shell nixpkgs#openssl --command bash
+```
+
+Run these commands at the Bash prompt.
 
 ```bash
-nix shell nixpkgs#openssl
 rdp_dir=/var/lib/gnome-remote-desktop
 sudo -u gnome-remote-desktop "$(command -v openssl)" req \
   -x509 -newkey rsa:3072 -noenc -days 365 \
@@ -99,9 +105,10 @@ prompt and your Linux account at the GNOME login screen. Verify the certificate
 fingerprint over SSH before accepting it in the client. If you use a different
 hostname for Tailscale, use it in both certificate fields above.
 
-To check AMD hardware encoding during a session, look for successful VA-API
-initialization in `sudo journalctl -b _COMM=gnome-remote-de` and verify video
-encoder activity on the host while the desktop is updating.
+To check AMD hardware encoding during a session, run
+`sudo journalctl -b --grep='HWAccel\.VAAPI'` and look for
+`Successfully initialized VAAPI`. Verify video encoder activity on the host
+while the desktop is updating.
 
 ### Check and format
 
