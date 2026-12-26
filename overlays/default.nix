@@ -1,8 +1,7 @@
 { inputs, ... }:
 let
   channels = final: _prev: {
-    # Keep a stable package set available as an escape hatch when an unstable
-    # package regresses, even when no package currently consumes it.
+    # Keep a stable package set available for regressions in unstable.
     stable = import inputs.nixpkgs-stable {
       inherit (final.stdenv.hostPlatform) system;
       config.allowUnfree = true;
@@ -13,5 +12,15 @@ let
   additions = import ./additions.nix;
 in
 {
-  default = final: prev: (additions final prev) // (channels final prev);
+  default =
+    final: prev:
+    (additions final prev)
+    // (channels final prev)
+    // prev.lib.optionalAttrs prev.stdenv.hostPlatform.isDarwin {
+      # TODO: Remove this override once the upstream LLVM 23 fix for nixd reaches our unstable pin.
+      nixd = final.stable.nixd;
+
+      # TODO: Remove once unstable builds Zig 0.16 on Darwin again (needed by herdr).
+      zig_0_16 = final.stable.zig_0_16;
+    };
 }

@@ -20,8 +20,6 @@
       # only update with `brew update` (or `just update`)
       autoUpdate = false;
     };
-    # Don't quarantine apps installed by homebrew with gatekeeper
-    caskArgs.no_quarantine = lib.mkDefault true;
     onActivation = {
       autoUpdate = false;
       upgrade = false; # manually update with 'brew update' and 'brew upgrade'
