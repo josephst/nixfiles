@@ -40,6 +40,7 @@ in
       rsync # syncing
     ]
     ++ lib.optionals (!isMinimal) [
+      antigravity-cli # Google Antigravity (agy)
       diffsitter # better diff
       glow # markdown on terminal
       httpie # better curl
