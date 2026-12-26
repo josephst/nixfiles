@@ -32,6 +32,7 @@ _: {
       "steam"
 
       # communication
+      "daedlock/tap/hyperbox"
       "microsoft-teams"
       "netnewswire"
       "zoom"
