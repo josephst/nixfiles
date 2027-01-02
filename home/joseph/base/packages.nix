@@ -47,6 +47,7 @@ in
       hugo # static website builder
       hyperfine # command-line benchmarking
       magic-wormhole
+      opencode # terminal AI coding agent
       speedtest-go # speedtest CLI
       (python3.withPackages (
         python-pkgs: with python-pkgs; [

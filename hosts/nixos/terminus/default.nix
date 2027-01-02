@@ -6,6 +6,7 @@
   pkgs,
   lib,
   inputs,
+  outputs,
   ...
 }:
 {
@@ -48,6 +49,14 @@
     ../../../modules/nixos/rclone-sync.nix
     inputs.lanzaboote.nixosModules.lanzaboote
     inputs.copyparty.nixosModules.default
+  ];
+
+  nixpkgs.overlays = [
+    outputs.overlays.stableNixd
+    (_final: prev: {
+      # TODO: Remove once the pinned nixpkgs matches the isd-tui wheel metadata.
+      isd = prev.isd.overrideAttrs { pname = "isd-tui"; };
+    })
   ];
 
   # Codex Remote exits its worktree setup login shell with nounset enabled.

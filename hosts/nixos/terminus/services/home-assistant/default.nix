@@ -20,6 +20,19 @@ in
     mode = "660";
   };
 
+  nixpkgs.overlays = [
+    (_final: prev: {
+      home-assistant = prev.home-assistant.override {
+        packageOverrides = _pyFinal: pyPrev: {
+          # TODO: Remove once python-roborock's metadata accepts PyCryptodome 4.
+          python-roborock = pyPrev.python-roborock.overridePythonAttrs (oldAttrs: {
+            pythonRelaxDeps = (oldAttrs.pythonRelaxDeps or [ ]) ++ [ "pycryptodome" ];
+          });
+        };
+      };
+    })
+  ];
+
   services.home-assistant = {
     enable = true;
 
